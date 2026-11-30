@@ -28,6 +28,7 @@
       azure-cli
       bat
       btop
+      unstable.claude-code
       unstable.codex
       curl
       devenv
@@ -74,7 +75,7 @@
       powershell
       unstable.prek
       prettier
-      pulumi-bin
+      unstable.pulumi-bin
       rclone
       ripgrep
       ruff

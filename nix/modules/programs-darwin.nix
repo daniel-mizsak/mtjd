@@ -45,6 +45,7 @@
       "raspberry-pi-imager"
       "raycast"
       "realvnc-connect-viewer"
+      "rex-app"
       "scroll-reverser"
       "signal"
       "sublime-text"

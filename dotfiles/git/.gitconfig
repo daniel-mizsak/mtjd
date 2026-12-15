@@ -30,6 +30,7 @@
 
 [alias]
   sw = switch
+	pushf = push --force-with-lease
   lg = log --graph --decorate --oneline --all
   diffs = diff --staged
   oops = commit --amend --no-edit

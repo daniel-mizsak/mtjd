@@ -109,6 +109,8 @@
   "ansible.lightspeed.enabled": false,
   "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python",
   "redhat.telemetry.enabled": false,
+  // autoDocstring - Python Docstring Generator
+  "autoDocstring.docstringFormat": "google-notypes",
   // Bash IDE
   "[shellscript]": {
     "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode",

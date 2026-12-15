@@ -17,7 +17,7 @@
       SUDO_EDITOR = "nvim";
       TERMINAL = "ghostty";
 
-      DOTNET_ROOT = "${pkgs.dotnet-sdk_10}/share/dotnet";
+      DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_10_0-bin}/share/dotnet";
     };
 
     systemPackages = with pkgs; [
@@ -35,8 +35,8 @@
       direnv
       (if is-darwin then docker else docker-client)
       (dotnetCorePackages.combinePackages [
-        dotnetCorePackages.sdk_8_0
-        dotnetCorePackages.sdk_10_0
+        dotnetCorePackages.sdk_8_0-bin
+        dotnetCorePackages.sdk_10_0-bin
       ])
       dust
       eza

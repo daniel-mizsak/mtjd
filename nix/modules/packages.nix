@@ -65,7 +65,7 @@
       kubectl
       lazygit
       neovim
-      ngrok
+      # ngrok
       nixfmt
       nodejs_24
       oh-my-posh # Sometimes bugs out. To fix run: `rm -f ~/.cache/oh-my-posh/init.*`

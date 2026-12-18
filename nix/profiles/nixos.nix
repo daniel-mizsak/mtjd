@@ -58,7 +58,6 @@
     pkgs.kdePackages.discover
     pkgs.kdePackages.elisa
     pkgs.kdePackages.khelpcenter
-    pkgs.kdePackages.kwin-x11
     pkgs.kdePackages.spectacle
   ];
 

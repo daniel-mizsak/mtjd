@@ -26,7 +26,6 @@
     docker-compose
     flameshot
     ghostty
-    kdePackages.kate
     podman-desktop
     vscode
 

@@ -97,10 +97,4 @@ if status is-interactive
 
     # Kubernetes
     alias k="kubectl"
-
-    # Python
-    abbr --add pip uv pip
-    abbr --add create_venv "uv venv --python 3.12"
-    abbr --add activate_venv "source .venv/bin/activate"
-    abbr --add pip_install "uv pip install --requirements requirements.txt"
 end

@@ -192,7 +192,8 @@
     "pwsh": "/run/current-system/sw/bin/pwsh",
   },
   "powershell.integratedConsole.showOnStartup": false,
-  "powershell.startAutomatically": false,
+  "powershell.promptToUpdatePowerShell": false,
+  "powershell.suppressAdditionalExeNotFoundWarning": true,
   // psioniq File Header
   "psi-header.config": {
     "author": "Daniel Mizsak",

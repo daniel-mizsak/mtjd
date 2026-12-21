@@ -1,5 +1,5 @@
 [general]
-  import = ["%APPDATA%/alacritty/catppuccin-mocha.toml"]
+  import = ["catppuccin-mocha.toml"]
 
 [env]
   TERM = "xterm-256color"

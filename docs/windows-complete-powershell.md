@@ -1,54 +1,80 @@
-# Complete Windows setup using Powershell
+# Complete Windows setup using PowerShell
 
 > [!WARNING]
-> This solutions is not very well maintained.\
-> It is also limited compared to other solutions.
+> This solution is not very well maintained.\
+> It is also limited compared to other solutions.\
+> Honestly, I recommend not using Windows unless absolutely necessary.
 
 Definitely do not **activate Windows** using something like [massgrave.dev](https://massgrave.dev/).
 
-Start **PowerShell** as administrator and allow **script execution**:
+In Windows 11 Settings, enable [Developer Mode](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode).
+This allows PowerShell to create symbolic links without administrator privileges.
+
+Open **Windows PowerShell** and allow script execution:
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 ```
 
-Optionally **debloat** Windows using [Win11Debloat](https://github.com/Raphire/Win11Debloat)
+Optionally **debloat Windows** using [Win11Debloat](https://github.com/Raphire/Win11Debloat) (review the [available options](https://github.com/Raphire/Win11Debloat/wiki/Command%E2%80%90line-Interface)):
 
 ```powershell
-& ([scriptblock]::Create((irm "https://win11debloat.raphi.re/"))) `
-    -RunDefaults  -RemoveGamingApps -ShowHiddenFolders `
+& ([scriptblock]::Create((Invoke-RestMethod "https://debloat.raphi.re/"))) `
+    -RunDefaults -RemoveGamingApps -ShowHiddenFolders `
     -RevertContextMenu -Silent
 ```
 
-Install **Git** from **WinGet**:
+Install **Git**, **PowerShell 7**, and **Just** using [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/):
 
 ```powershell
-winget install --id Git.Git -e --source winget
+winget install --id Git.Git --exact --source winget
+winget install --id Microsoft.PowerShell --exact --source winget
+winget install --id Casey.Just --exact --source winget
 ```
 
-Reopen **PowerShell** as administrator and run the **windows setup** script:
+Close the terminal and open **PowerShell 7**.
+
+**Clone** the repository:
 
 ```powershell
-iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/daniel-mizsak/mtjd/main/scripts/windows-complete-powershell.ps1'))
+git clone https://github.com/daniel-mizsak/mtjd.git "$HOME\mtjd"
+Set-Location "$HOME\mtjd"
 ```
 
-Since the script installed `PowerShell 7`, it can be used by opening `pwsh` instead of `powershell`.
-The installed terminal emulators also default to `pwsh`.
-
-Reopen **PowerShell** as administrator and install **Nerd Fonts**:
+Run the Windows setup in the same terminal:
 
 ```powershell
-oh-my-posh font install Meslo
+just windows-rebuild
 ```
 
-And add theme for **bat**:
+Open a new PowerShell 7 window.
+
+Install the **Meslo Nerd Font** and build the **Bat** theme cache:
 
 ```powershell
+oh-my-posh font install meslo
 bat cache --build
 ```
 
-Install **wsl** if Windows is not running in a virtual machine:
+Sign in with **GitHub CLI**:
 
 ```powershell
-wsl --install
+gh auth login
+```
+
+Open PowerShell as administrator and install [WSL](https://learn.microsoft.com/en-us/windows/wsl/install):
+
+```powershell
+wsl --install --no-distribution
+```
+
+Optionally install [Podman Desktop](https://podman-desktop.io/docs/installation/windows-install).
+
+## Package updates
+
+Install or upgrade the packages listed in `windows/winget.json`:
+
+```powershell
+Set-Location "$HOME\mtjd"
+just windows-update
 ```

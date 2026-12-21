@@ -1,9 +1,7 @@
 # Complete NixOS setup using Nix
 
-Download **NixOS** ([official documentation](https://nixos.org/download.html))\
+Download and install [NixOS](https://nixos.org/download.html)\
 Be careful to choose the right CPU architecture.
-
-Install NixOS on the target machine, whether it is a physical computer or a virtual machine such as **Parallels Desktop** or **UTM**.
 
 Enable **Nix Flakes** in `~/.config/nix/nix.conf`:
 
@@ -14,52 +12,44 @@ experimental-features = nix-command flakes
 EOF
 ```
 
-Create shell where **Git** is present:
+Open a shell with **Git** and **Just**:
 
 ```bash
-nix-shell --packages git
+nix-shell --packages git just
 ```
 
-**Clone** repository:
+**Clone** the repository:
 
 ```bash
 git clone https://github.com/daniel-mizsak/mtjd.git ~/mtjd
+cd ~/mtjd
 ```
 
-Run the **NixOS** configuration on the machine being configured:
+Apply the **NixOS** configuration:
 
 ```bash
-sudo nixos-rebuild switch --impure --flake ~/mtjd/nix#nixos
+just nixos-rebuild
 ```
 
-## Additional commands
+## Maintenance
 
-Switch to the latest configuration:
+Run the Just recipes from `~/mtjd`.
+
+Update the flake inputs and apply the configuration:
 
 ```bash
-sudo nixos-rebuild switch --impure --flake ~/mtjd/nix#nixos
+just flake-update
+just nixos-rebuild
 ```
 
-To update the system:
-
-```bash
-sudo nix flake update --flake ~/mtjd/nix
-```
-
-List Nix generations:
+List system generations:
 
 ```bash
 sudo nixos-rebuild list-generations
 ```
 
-Rollback to previous generation:
+Roll back to the previous generation:
 
 ```bash
-sudo nixos-rebuild switch --impure --flake ~/mtjd/nix#nixos --rollback
-```
-
-Delete old generations:
-
-```bash
-sudo nix-collect-garbage -d
+just rollback
 ```

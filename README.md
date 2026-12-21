@@ -9,11 +9,11 @@
 
 ## Overview
 
-More Than Just Dotfiles is a collection of tools, scripts and configurations that I use to set up my `Linux`, `macOS` and `Windows` machines.
+More Than Just Dotfiles is a collection of tools, scripts, and configurations I use to set up my **Linux**, **macOS**, and **Windows** machines.
 
 > [!CAUTION]
 > Solutions should not be assumed to work for any arbitrary system.\
-> Documentations should be read carefully and it is advised to use this repository only as a reference.\
+> The documentation should be read carefully and it is advised to use this repository only as a reference.\
 > No responsibility is taken for any damage caused by using scripts from this repository.
 
 <img src="https://raw.githubusercontent.com/daniel-mizsak/mtjd/main/.github/images/terminal.png" alt="Terminal">
@@ -30,7 +30,7 @@ Set up macOS:
 Other automated setups:
 
 - [Complete NixOS setup using Nix](docs/nixos-complete-nix.md)
-- [Complete Windows setup using Powershell](docs/windows-complete-powershell.md)
+- [Complete Windows setup using PowerShell](docs/windows-complete-powershell.md)
 
 <hr>
 

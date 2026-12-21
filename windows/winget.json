@@ -7,25 +7,43 @@
           "PackageIdentifier": "7zip.7zip"
         },
         {
-          "PackageIdentifier": "astral-sh.uv"
-        },
-        {
           "PackageIdentifier": "AgileBits.1Password"
         },
         {
           "PackageIdentifier": "AgileBits.1Password.CLI"
         },
         {
+          "PackageIdentifier": "ajeetdsouza.zoxide"
+        },
+        {
           "PackageIdentifier": "Alacritty.Alacritty"
+        },
+        {
+          "PackageIdentifier": "astral-sh.ruff"
+        },
+        {
+          "PackageIdentifier": "astral-sh.uv"
         },
         {
           "PackageIdentifier": "BurntSushi.ripgrep.MSVC"
         },
         {
-          "PackageIdentifier": "Docker.DockerDesktop"
+          "PackageIdentifier": "Casey.Just"
+        },
+        {
+          "PackageIdentifier": "direnv.direnv"
+        },
+        {
+          "PackageIdentifier": "eza-community.eza"
+        },
+        {
+          "PackageIdentifier": "Fastfetch-cli.Fastfetch"
         },
         {
           "PackageIdentifier": "Git.Git"
+        },
+        {
+          "PackageIdentifier": "GitHub.cli"
         },
         {
           "PackageIdentifier": "GitHub.GitHubDesktop"
@@ -40,6 +58,15 @@
           "PackageIdentifier": "JanDeDobbeleer.OhMyPosh"
         },
         {
+          "PackageIdentifier": "JesseDuffield.lazygit"
+        },
+        {
+          "PackageIdentifier": "jqlang.jq"
+        },
+        {
+          "PackageIdentifier": "junegunn.fzf"
+        },
+        {
           "PackageIdentifier": "Microsoft.DotNet.SDK.10"
         },
         {
@@ -50,9 +77,6 @@
         },
         {
           "PackageIdentifier": "Microsoft.VisualStudioCode"
-        },
-        {
-          "PackageIdentifier": "Vivaldi.Vivaldi"
         },
         {
           "PackageIdentifier": "Neovim.Neovim"
@@ -67,28 +91,13 @@
           "PackageIdentifier": "Postman.Postman"
         },
         {
-          "PackageIdentifier": "ajeetdsouza.zoxide"
-        },
-        {
-          "PackageIdentifier": "direnv.direnv"
-        },
-        {
-          "PackageIdentifier": "eza-community.eza"
-        },
-        {
-          "PackageIdentifier": "jqlang.jq"
-        },
-        {
-          "PackageIdentifier": "junegunn.fzf"
-        },
-        {
           "PackageIdentifier": "sharkdp.bat"
         },
         {
           "PackageIdentifier": "sharkdp.fd"
         },
         {
-          "PackageIdentifier": "sxyazi.yazi"
+          "PackageIdentifier": "Vivaldi.Vivaldi"
         },
         {
           "PackageIdentifier": "wez.wezterm"

@@ -1,7 +1,11 @@
+[windows]
+set shell := ["pwsh", "-NoProfile", "-Command"]
+
 @_:
     just --list --unsorted
 
 [group("lifecycle")]
+[unix]
 clean:
     rm -rf \
         megalinter-reports
@@ -16,13 +20,37 @@ prek:
     prek run --all-files
 
 [group("run")]
+[unix]
 flake-update:
     nix flake update --flake "./nix"
 
 [group("run")]
+[macos]
 darwin-rebuild:
     sudo darwin-rebuild switch --impure --flake "./nix#macos"
 
 [group("run")]
+[macos]
+rollback:
+    sudo darwin-rebuild --rollback
+
+[group("run")]
+[linux]
 nixos-rebuild:
     sudo nixos-rebuild switch --impure --flake "./nix#nixos"
+
+[group("run")]
+[linux]
+rollback:
+    # Skip the nixos-rebuild self-update to avoid evaluating the default configuration.
+    sudo nixos-rebuild switch --rollback --no-reexec
+
+[group("run")]
+[windows]
+windows-rebuild:
+    ./windows/setup.ps1
+
+[group("run")]
+[windows]
+windows-update:
+    ./windows/packages.ps1 -Upgrade

@@ -1,12 +1,12 @@
 # Complete macOS setup using Nix-Darwin
 
-In a **macOS** environment first install `xcode-select`:
+On **macOS**, install the Xcode Command Line Tools:
 
 ```bash
 xcode-select --install
 ```
 
-Install **Nix** ([official documentation](https://nixos.org/download/)):
+Install [Nix](https://nixos.org/download/):
 
 ```bash
 sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
@@ -14,15 +14,15 @@ sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
 
 Sign in to **Apple Account**.
 
-Enable full disk access for **Terminal** in `System Preferences > Privacy & Security > Full Disk Access > Terminal.app`.
+Enable `Full Disk Access` for **Terminal** in `System Preferences > Privacy & Security > Full Disk Access > Terminal.app`.
 
-**Clone** repository:
+**Clone** the repository:
 
 ```bash
 git clone https://github.com/daniel-mizsak/mtjd.git ~/mtjd
 ```
 
-Run [`nix-darwin`](https://github.com/nix-darwin/nix-darwin):
+Run [Nix-Darwin](https://github.com/nix-darwin/nix-darwin):
 
 ```bash
 sudo nix run nix-darwin --extra-experimental-features 'nix-command flakes' -- switch --impure --flake ~/mtjd/nix#macos
@@ -32,34 +32,25 @@ Sometimes it is necessary to move some existing files. Last time these were: `/e
 
 [Apply manual settings.](macos-manual.md)
 
-## Additional commands
+## Maintenance
 
-After the first run, switch to the latest configuration:
+The initial setup installs **Just**. Run the recipes from `~/mtjd`.
+
+Update the flake inputs and apply the configuration:
 
 ```bash
-sudo darwin-rebuild switch --impure --flake ~/mtjd/nix#macos
+just flake-update
+just darwin-rebuild
 ```
 
-To update the system:
+List system generations:
 
 ```bash
-sudo nix flake update --flake ~/mtjd/nix
+sudo darwin-rebuild --list-generations
 ```
 
-List Nix generations:
+Roll back to the previous generation:
 
 ```bash
-sudo nix-env --list-generations
-```
-
-Rollback to previous generation:
-
-```bash
-sudo darwin-rebuild switch --impure --flake ~/mtjd/nix#macos --rollback
-```
-
-Delete old generations (you may also want to run the command with `sudo`):
-
-```bash
-sudo nix-collect-garbage -d
+just rollback
 ```

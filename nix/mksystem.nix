@@ -33,10 +33,18 @@ systemFunc rec {
           options = "--delete-older-than 30d";
         };
         optimise.automatic = true;
-        settings.experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
+        settings = {
+          experimental-features = [
+            "nix-command"
+            "flakes"
+          ];
+
+          # https://github.com/numtide/llm-agents.nix#binary-cache
+          extra-substituters = [ "https://cache.numtide.com" ];
+          extra-trusted-public-keys = [
+            "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+          ];
+        };
       };
       nixpkgs.config.allowUnfree = true;
     }
@@ -69,6 +77,7 @@ systemFunc rec {
           currentSystemUser = user;
           inherit is-darwin inputs;
 
+          llm-agents = inputs.llm-agents.packages.${system};
           unstable = import inputs.nixpkgs-unstable {
             system = pkgs.stdenv.hostPlatform.system;
             config = config.nixpkgs.config;

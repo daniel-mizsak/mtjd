@@ -1,6 +1,7 @@
 {
   pkgs,
   unstable,
+  llm-agents,
   is-darwin,
   ...
 }:
@@ -28,9 +29,10 @@
       azure-cli
       bat
       btop
-      unstable.claude-code
-      unstable.codex
+      llm-agents.claude-code
+      llm-agents.codex
       curl
+      delta
       devenv
       direnv
       (if is-darwin then docker else docker-client)
@@ -56,6 +58,7 @@
       hadolint
       htop
       hugo
+      hunk
       hyperfine
       icu
       imagemagick
@@ -64,6 +67,7 @@
       just-lsp
       kubectl
       lazygit
+      mise
       neovim
       # ngrok
       nixfmt
@@ -75,7 +79,6 @@
       powershell
       unstable.prek
       prettier
-      unstable.pulumi-bin
       rclone
       ripgrep
       ruff
@@ -84,7 +87,6 @@
       shfmt
       stripe-cli
       statix
-      terraform
       texliveFull
       tlrc
       tmux

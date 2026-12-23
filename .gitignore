@@ -8,8 +8,12 @@ dotfiles/config/karabiner/automatic_backups/
 megalinter-reports/
 
 # Environments
+.devenv/
+.direnv/
 .env
 .venv/
+devenv.local.nix
+devenv.local.yaml
 
 # IDE
 .vscode/

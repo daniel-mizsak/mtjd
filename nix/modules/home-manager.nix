@@ -87,6 +87,10 @@ in
         ".config/btop/themes/catppuccin_mocha.theme".source =
           mkOutOfStoreSymlink "${config.home.homeDirectory}/${repository}/dotfiles/config/btop/themes/catppuccin_mocha.theme";
 
+        # direnv
+        ".config/direnv/direnv.toml".source =
+          mkOutOfStoreSymlink "${config.home.homeDirectory}/${repository}/dotfiles/config/direnv/direnv.toml";
+
         # fastfetch
         ".config/fastfetch/config.jsonc".source =
           mkOutOfStoreSymlink "${config.home.homeDirectory}/${repository}/dotfiles/config/fastfetch/config.jsonc";

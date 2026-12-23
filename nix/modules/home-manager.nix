@@ -1,7 +1,6 @@
 {
   user,
   is-darwin,
-  inputs,
 }:
 {
   config,
@@ -10,54 +9,56 @@
 }:
 let
   inherit (config.lib.file) mkOutOfStoreSymlink;
-  inherit (pkgs.lib) mkIf mkMerge mkOrder;
+  inherit (pkgs.lib) mkIf mkMerge;
   repository = "mtjd";
 in
 {
-  programs.home-manager.enable = true;
+  programs = {
+    home-manager.enable = true;
 
-  programs.fish = {
-    enable = true;
-    interactiveShellInit = ''
-      source ~/.config/fish/config.fish.manual
-    '';
-  };
+    fish = {
+      enable = true;
+      interactiveShellInit = ''
+        source ~/.config/fish/config.fish.manual
+      '';
+    };
 
-  programs.zsh = {
-    enable = true;
-    initContent = ''
-      source ~/.zshrc.manual
-    '';
+    zsh = {
+      enable = true;
+      initContent = ''
+        source ~/.zshrc.manual
+      '';
 
-    plugins = [
-      {
-        name = "fzf-tab";
-        src = pkgs.fetchFromGitHub {
-          owner = "Aloxaf";
-          repo = "fzf-tab";
-          rev = "v1.2.0";
-          hash = "sha256-q26XVS/LcyZPRqDNwKKA9exgBByE0muyuNb0Bbar2lY=";
-        };
-      }
-      {
-        name = "zsh-autosuggestions";
-        src = pkgs.fetchFromGitHub {
-          owner = "zsh-users";
-          repo = "zsh-autosuggestions";
-          rev = "v0.7.1";
-          hash = "sha256-vpTyYq9ZgfgdDsWzjxVAE7FZH4MALMNZIFyEOBLm5Qo=";
-        };
-      }
-      {
-        name = "zsh-syntax-highlighting";
-        src = pkgs.fetchFromGitHub {
-          owner = "zsh-users";
-          repo = "zsh-syntax-highlighting";
-          rev = "0.8.0";
-          hash = "sha256-iJdWopZwHpSyYl5/FQXEW7gl/SrKaYDEtTH9cGP7iPo=";
-        };
-      }
-    ];
+      plugins = [
+        {
+          name = "fzf-tab";
+          src = pkgs.fetchFromGitHub {
+            owner = "Aloxaf";
+            repo = "fzf-tab";
+            rev = "v1.2.0";
+            hash = "sha256-q26XVS/LcyZPRqDNwKKA9exgBByE0muyuNb0Bbar2lY=";
+          };
+        }
+        {
+          name = "zsh-autosuggestions";
+          src = pkgs.fetchFromGitHub {
+            owner = "zsh-users";
+            repo = "zsh-autosuggestions";
+            rev = "v0.7.1";
+            hash = "sha256-vpTyYq9ZgfgdDsWzjxVAE7FZH4MALMNZIFyEOBLm5Qo=";
+          };
+        }
+        {
+          name = "zsh-syntax-highlighting";
+          src = pkgs.fetchFromGitHub {
+            owner = "zsh-users";
+            repo = "zsh-syntax-highlighting";
+            rev = "0.8.0";
+            hash = "sha256-iJdWopZwHpSyYl5/FQXEW7gl/SrKaYDEtTH9cGP7iPo=";
+          };
+        }
+      ];
+    };
   };
 
   home = {

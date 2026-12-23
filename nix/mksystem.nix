@@ -61,7 +61,7 @@ systemFunc rec {
         useGlobalPkgs = true;
         useUserPackages = true;
         users.${user} = import ./modules/home-manager.nix {
-          inherit user is-darwin inputs;
+          inherit user is-darwin;
         };
       };
     }

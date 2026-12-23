@@ -11,7 +11,5 @@ SECURITY_SUGGESTIONS: false
 SHOW_ELAPSED_TIME: true
 VALIDATE_ALL_CODEBASE: true
 
-BASH_SHELLCHECK_ARGUMENTS: --external-sources --exclude=SC1091 # not-following
-BASH_SHFMT_ARGUMENTS: --indent=4 --space-redirects
 JSON_FILTER_REGEX_EXCLUDE: (^dotfiles/vscode/settings\.json$)
 YAML_YAMLLINT_ARGUMENTS: --strict

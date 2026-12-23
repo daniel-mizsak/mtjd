@@ -23,3 +23,16 @@
 - Group related commands together.
   Omit shell prompts so the commands can be copied directly.
 - Check commands, paths, and working directories against the `Justfile`, scripts, and configuration for the target platform.
+
+## Development
+
+- Manage repository development dependencies through `devenv.nix`.
+  Keep system-wide packages and configuration under `nix/`.
+- When adding or moving dotfiles, update the corresponding symlinks.
+
+## Verification
+
+- After making changes, run `just prek` and ensure all checks pass.
+  Use `devenv shell just prek` if the development environment is inactive.
+- Review changes made automatically by formatters.
+- Do not apply system configurations or run rebuild recipes without explicit permission.

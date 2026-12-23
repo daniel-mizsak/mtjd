@@ -17,11 +17,22 @@ concurrency:
 
 jobs:
   prek:
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@92245e2677c21a319d87cc22d77a5841efe0e25f # v3.0.2
-    with:
-      skip: "run-nixfmt, run-prettier"
+    steps:
+      - name: Check out the codebase
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+        with:
+          summarize: false
+
+      - name: Run prek in devenv
+        run: nix run nixpkgs#devenv -- shell prek run --all-files --show-diff-on-failure
 
   lint:
     permissions:
@@ -41,8 +52,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Nix install and format
-        uses: daniel-mizsak/workflows/.github/actions/nix-format@92245e2677c21a319d87cc22d77a5841efe0e25f # v3.0.2
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+        with:
+          summarize: false
 
       - name: Create files to make the flake valid
         run: |

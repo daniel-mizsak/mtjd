@@ -45,7 +45,7 @@ repos:
 
   # betterleaks
   - repo: https://github.com/betterleaks/betterleaks
-    rev: 39d5bdcf34db54e944facac5cf6e8b03db5e2b99 # frozen: v1.10.1
+    rev: a3c0cbf77ff855d0d11eae82ee5c695d154316e2 # frozen: v2.0.2
     hooks:
       - id: betterleaks
 
@@ -56,7 +56,7 @@ repos:
       - id: codespell
         exclude: "dotfiles/config"
 
-  # nixfmt
+  # Local tools from devenv
   - repo: local
     hooks:
       - id: run-nixfmt
@@ -65,11 +65,41 @@ repos:
         entry: nixfmt
         types: [nix]
 
-  # prettier
-  - repo: local
-    hooks:
+      - id: run-deadnix
+        name: deadnix
+        language: system
+        entry: deadnix --fail
+        types: [nix]
+
+      - id: run-statix
+        name: statix
+        language: system
+        entry: statix check .
+        types: [nix]
+        pass_filenames: false
+
+      - id: run-shellcheck
+        name: shellcheck
+        language: system
+        entry: shellcheck
+        args: [--rcfile=.github/linters/.shellcheckrc]
+        types: [shell]
+        exclude_types: [zsh]
+
+      - id: run-shfmt
+        name: shfmt
+        language: system
+        entry: shfmt --write
+        types: [shell]
+        exclude_types: [zsh]
+
       - id: run-prettier
         name: prettier
         language: system
-        entry: |
-          prettier --write .
+        entry: prettier --write --ignore-unknown
+
+      - id: run-tombi
+        name: tombi
+        language: system
+        entry: tombi format --offline
+        types: [toml]

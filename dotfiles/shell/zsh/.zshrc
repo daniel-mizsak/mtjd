@@ -80,6 +80,10 @@ fi
 eval "$(uv generate-shell-completion zsh)"
 export PATH="${HOME}/.local/bin:$PATH"
 
+# Mise
+# https://mise.jdx.dev/cli/activate.html
+eval "$(mise activate zsh)"
+
 # Yazi
 # https://yazi-rs.github.io/docs/quick-start
 function yy() {

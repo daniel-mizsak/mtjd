@@ -10,6 +10,9 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Keep Numtide's nixpkgs pin so the packages match its binary cache.
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -32,17 +35,7 @@
   };
 
   outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      nixpkgs-unstable,
-      home-manager,
-      nix-darwin,
-      nix-homebrew,
-      homebrew-core,
-      homebrew-cask,
-      lzhgus-homebrew-tap,
-    }:
+    inputs@{ nixpkgs, ... }:
     let
       mkSystem = import ./mksystem.nix {
         inherit nixpkgs inputs;

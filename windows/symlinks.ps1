@@ -32,6 +32,7 @@ $links = [ordered]@{
     "$env:APPDATA\alacritty\alacritty.toml" = 'config\alacritty\alacritty_win.toml'
     "$env:APPDATA\alacritty\catppuccin-mocha.toml" = 'config\alacritty\catppuccin-mocha.toml'
     "$env:APPDATA\bat" = 'config\bat'
+    "$HOME\.config\direnv\direnv.toml" = 'config\direnv\direnv.toml'
     "$HOME\.gitconfig" = 'git\.gitconfig'
     "$HOME\.gitignore_global" = 'git\.gitignore_global'
     "$env:LOCALAPPDATA\nvim" = 'config\nvim'

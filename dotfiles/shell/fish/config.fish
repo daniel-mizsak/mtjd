@@ -22,7 +22,7 @@ if status is-interactive
 
     # Welcome message
     function fish_greeting
-        set fastfetch_whitelist WezTerm ghostty
+        set fastfetch_whitelist WezTerm ghostty rex
         if not set --query TMUX
             if contains -- "$TERM_PROGRAM" $fastfetch_whitelist
                 fastfetch
@@ -60,6 +60,9 @@ if status is-interactive
     # Uv
     uv generate-shell-completion fish | source
     fish_add_path $HOME/.local/bin
+
+    # Mise
+    mise activate fish | source
 
     # Yazi
     function yy

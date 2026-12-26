@@ -38,7 +38,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: daniel-mizsak/workflows/.github/workflows/lint-ci-light.yml@92245e2677c21a319d87cc22d77a5841efe0e25f # v3.0.2
+    uses: daniel-mizsak/workflows/.github/workflows/lint-ci-light.yml@cfe65ee4a6520f79b655bbf4918ddee733056069 # v4.1.0
     with:
       megalinter-config: "./.github/linters/.megalinter.yml"
 

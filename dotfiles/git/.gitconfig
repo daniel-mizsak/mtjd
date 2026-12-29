@@ -30,6 +30,7 @@
 
 [alias]
   sw = switch
+  main = "!git fetch origin main:main && git switch main"
 	pushf = push --force-with-lease
   lg = log --graph --decorate --oneline --all
   diffs = diff --staged

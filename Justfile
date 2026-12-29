@@ -11,6 +11,16 @@ clean:
         megalinter-reports
     find . -type f -name ".DS_Store" -delete
 
+[group("lifecycle")]
+[unix]
+flake-update:
+    nix flake update --flake "./nix"
+
+[group("lifecycle")]
+[unix]
+devenv-update:
+    devenv update
+
 [group("qa")]
 megalinter:
     npx mega-linter-runner --flavor ci_light --env "MEGALINTER_CONFIG=.github/linters/.megalinter.yml"
@@ -18,11 +28,6 @@ megalinter:
 [group("qa")]
 prek:
     prek run --all-files
-
-[group("run")]
-[unix]
-flake-update:
-    nix flake update --flake "./nix"
 
 [group("run")]
 [macos]
